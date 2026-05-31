@@ -1,5 +1,5 @@
 "use client";
-import React, { use, useEffect, useState } from "react";
+import React, { useEffect, useState } from "react";
 import Breadcrumb from "../Common/Breadcrumb";
 import Image from "next/image";
 import Newsletter from "../Common/Newsletter";
@@ -8,7 +8,7 @@ import { usePreviewSlider } from "@/app/context/PreviewSliderContext";
 import { useAppSelector } from "@/redux/store";
 
 const ShopDetails = () => {
-  const [activeColor, setActiveColor] = useState("blue");
+  const [activeColor, setActiveColor] = useState("saffron");
   const { openPreviewModal } = usePreviewSlider();
   const [previewImg, setPreviewImg] = useState(0);
 
@@ -20,60 +20,57 @@ const ShopDetails = () => {
   const [activeTab, setActiveTab] = useState("tabOne");
 
   const storages = [
-    {
-      id: "gb128",
-      title: "128 GB",
-    },
-    {
-      id: "gb256",
-      title: "256 GB",
-    },
-    {
-      id: "gb512",
-      title: "521 GB",
-    },
+    { id: "gb128", title: "Boutique edit" },
+    { id: "gb256", title: "Signature edit" },
+    { id: "gb512", title: "Festival edit" },
   ];
 
   const types = [
     {
       id: "active",
-      title: "Active",
+      title: "Ready to ship",
     },
 
     {
       id: "inactive",
-      title: "Inactive",
+      title: "Made to order",
     },
   ];
 
   const sims = [
     {
       id: "dual",
-      title: "Dual",
+      title: "Single",
     },
 
     {
       id: "e-sim",
-      title: "E Sim",
+      title: "Custom",
     },
   ];
 
   const tabs = [
     {
       id: "tabOne",
-      title: "Description",
+      title: "Styling notes",
     },
     {
       id: "tabTwo",
-      title: "Additional Information",
+      title: "Material details",
     },
     {
       id: "tabThree",
-      title: "Reviews",
+      title: "Client reviews",
     },
   ];
 
-  const colors = ["red", "blue", "orange", "pink", "purple"];
+  const colors = [
+    { id: "saffron", ringClass: "border-[#C98A33]", fillClass: "bg-[#C98A33]" },
+    { id: "maroon", ringClass: "border-[#6F2F36]", fillClass: "bg-[#6F2F36]" },
+    { id: "terracotta", ringClass: "border-[#C06A4A]", fillClass: "bg-[#C06A4A]" },
+    { id: "rose", ringClass: "border-[#D97B5E]", fillClass: "bg-[#D97B5E]" },
+    { id: "gold", ringClass: "border-[#F3C46E]", fillClass: "bg-[#F3C46E]" },
+  ];
 
   const alreadyExist = localStorage.getItem("productDetails");
   const productFromStorage = useAppSelector(
@@ -93,7 +90,7 @@ const ShopDetails = () => {
 
   return (
     <>
-      <Breadcrumb title={"Shop Details"} pages={["shop details"]} />
+      <Breadcrumb title={"Monica Collection"} pages={["boutique detail"]} />
 
       {product.title === "" ? (
         "Please add product"
@@ -103,12 +100,13 @@ const ShopDetails = () => {
             <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
               <div className="flex flex-col lg:flex-row gap-7.5 xl:gap-17.5">
                 <div className="lg:max-w-[570px] w-full">
-                  <div className="lg:min-h-[512px] rounded-lg shadow-1 bg-gray-2 p-4 sm:p-7.5 relative flex items-center justify-center">
+                  <div className="lg:min-h-[512px] rounded-[32px] border border-sandalwood bg-[linear-gradient(180deg,_rgba(255,251,247,1),_rgba(248,236,228,1))] p-4 sm:p-7.5 relative flex items-center justify-center shadow-2">
                     <div>
                       <button
                         onClick={handlePreviewSlider}
                         aria-label="button for zoom"
-                        className="gallery__Image w-11 h-11 rounded-[5px] bg-gray-1 shadow-1 flex items-center justify-center ease-out duration-200 text-dark hover:text-blue absolute top-4 lg:top-6 right-4 lg:right-6 z-50"
+                        title="Open preview"
+                        className="gallery__Image w-11 h-11 rounded-full border border-sandalwood bg-white shadow-1 flex items-center justify-center ease-out duration-200 text-dark hover:text-saffron absolute top-4 lg:top-6 right-4 lg:right-6 z-50"
                       >
                         <svg
                           className="fill-current"
@@ -144,10 +142,8 @@ const ShopDetails = () => {
                       <button
                         onClick={() => setPreviewImg(key)}
                         key={key}
-                        className={`flex items-center justify-center w-15 sm:w-25 h-15 sm:h-25 overflow-hidden rounded-lg bg-gray-2 shadow-1 ease-out duration-200 border-2 hover:border-blue ${key === previewImg
-                          ? "border-blue"
-                          : "border-transparent"
-                          }`}
+                        title="Change preview image"
+                        className={`flex items-center justify-center w-15 sm:w-25 h-15 sm:h-25 overflow-hidden rounded-[18px] bg-white shadow-1 ease-out duration-200 border-2 hover:border-saffron ${key === previewImg ? "border-saffron" : "border-transparent" }`}
                       >
                         <Image
                           width={50}
@@ -163,11 +159,11 @@ const ShopDetails = () => {
                 {/* <!-- product content --> */}
                 <div className="max-w-[539px] w-full">
                   <div className="flex items-center justify-between mb-3">
-                    <h2 className="font-semibold text-xl sm:text-2xl xl:text-custom-3 text-dark">
+                    <h2 className="font-display text-2xl sm:text-3xl xl:text-4xl text-dark">
                       {product.title}
                     </h2>
 
-                    <div className="inline-flex font-medium text-custom-sm text-white bg-blue rounded py-0.5 px-2.5">
+                    <div className="inline-flex rounded-full bg-maroon px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-white">
                       30% OFF
                     </div>
                   </div>
@@ -185,10 +181,7 @@ const ShopDetails = () => {
                           xmlns="http://www.w3.org/2000/svg"
                         >
                           <g clipPath="url(#clip0_375_9172)">
-                            <path
-                              d="M16.7906 6.72187L11.7 5.93438L9.39377 1.09688C9.22502 0.759375 8.77502 0.759375 8.60627 1.09688L6.30002 5.9625L1.23752 6.72187C0.871891 6.77812 0.731266 7.25625 1.01252 7.50938L4.69689 11.3063L3.82502 16.6219C3.76877 16.9875 4.13439 17.2969 4.47189 17.0719L9.05627 14.5687L13.6125 17.0719C13.9219 17.2406 14.3156 16.9594 14.2313 16.6219L13.3594 11.3063L17.0438 7.50938C17.2688 7.25625 17.1563 6.77812 16.7906 6.72187Z"
-                              fill=""
-                            />
+                            <path d="M16.7906 6.72187L11.7 5.93438L9.39377 1.09688C9.22502 0.759375 8.77502 0.759375 8.60627 1.09688L6.30002 5.9625L1.23752 6.72187C0.871891 6.77812 0.731266 7.25625 1.01252 7.50938L4.69689 11.3063L3.82502 16.6219C3.76877 16.9875 4.13439 17.2969 4.47189 17.0719L9.05627 14.5687L13.6125 17.0719C13.9219 17.2406 14.3156 16.9594 14.2313 16.6219L13.3594 11.3063L17.0438 7.50938C17.2688 7.25625 17.1563 6.77812 16.7906 6.72187Z" fill="" />
                           </g>
                           <defs>
                             <clipPath id="clip0_375_9172">
@@ -315,13 +308,8 @@ const ShopDetails = () => {
                   </div>
 
                   <h3 className="font-medium text-custom-1 mb-4.5">
-                    <span className="text-sm sm:text-base text-dark">
-                      Price: ${product.price}
-                    </span>
-                    <span className="line-through">
-                      {" "}
-                      ${product.discountedPrice}{" "}
-                    </span>
+                    <span className="text-sm sm:text-base text-dark">Price: ₹{product.price}</span>
+                    <span className="line-through"> {" "}₹{product.discountedPrice}{" "} </span>
                   </h3>
 
                   <ul className="flex flex-col gap-2">
@@ -382,26 +370,19 @@ const ShopDetails = () => {
                           {colors.map((color, key) => (
                             <label
                               key={key}
-                              htmlFor={color}
+                              htmlFor={color.id}
                               className="cursor-pointer select-none flex items-center"
                             >
                               <div className="relative">
                                 <input
                                   type="radio"
                                   name="color"
-                                  id={color}
+                                  id={color.id}
                                   className="sr-only"
-                                  onChange={() => setActiveColor(color)}
+                                  onChange={() => setActiveColor(color.id)}
                                 />
-                                <div
-                                  className={`flex items-center justify-center w-5.5 h-5.5 rounded-full ${activeColor === color && "border"
-                                    }`}
-                                  style={{ borderColor: `${color}` }}
-                                >
-                                  <span
-                                    className="block w-3 h-3 rounded-full"
-                                    style={{ backgroundColor: `${color}` }}
-                                  ></span>
+                                <div className={`flex items-center justify-center w-5.5 h-5.5 rounded-full border ${color.ringClass} ${activeColor === color.id ? "opacity-100" : "opacity-70"}`}>
+                                  <span className={`block w-3 h-3 rounded-full ${color.fillClass}`}></span>
                                 </div>
                               </div>
                             </label>
@@ -433,10 +414,7 @@ const ShopDetails = () => {
 
                                 {/*  */}
                                 <div
-                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${storage === item.id
-                                    ? "border-blue bg-blue"
-                                    : "border-gray-4"
-                                    } `}
+                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${storage === item.id ? "border-saffron bg-saffron" : "border-gray-4" } `}
                                 >
                                   <span
                                     className={
@@ -458,7 +436,7 @@ const ShopDetails = () => {
                                         width="16"
                                         height="16"
                                         rx="4"
-                                        fill="#3C50E0"
+                                        fill="#C98A33"
                                       />
                                       <path
                                         fillRule="evenodd"
@@ -500,10 +478,7 @@ const ShopDetails = () => {
 
                                 {/*  */}
                                 <div
-                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${type === item.id
-                                    ? "border-blue bg-blue"
-                                    : "border-gray-4"
-                                    } `}
+                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${type === item.id ? "border-saffron bg-saffron" : "border-gray-4" } `}
                                 >
                                   <span
                                     className={
@@ -525,7 +500,7 @@ const ShopDetails = () => {
                                         width="16"
                                         height="16"
                                         rx="4"
-                                        fill="#3C50E0"
+                                        fill="#C98A33"
                                       />
                                       <path
                                         fillRule="evenodd"
@@ -567,10 +542,7 @@ const ShopDetails = () => {
 
                                 {/*  */}
                                 <div
-                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${sim === item.id
-                                    ? "border-blue bg-blue"
-                                    : "border-gray-4"
-                                    } `}
+                                  className={`mr-2 flex h-4 w-4 items-center justify-center rounded border ${sim === item.id ? "border-saffron bg-saffron" : "border-gray-4" } `}
                                 >
                                   <span
                                     className={
@@ -592,7 +564,7 @@ const ShopDetails = () => {
                                         width="16"
                                         height="16"
                                         rx="4"
-                                        fill="#3C50E0"
+                                        fill="#C98A33"
                                       />
                                       <path
                                         fillRule="evenodd"
@@ -615,7 +587,8 @@ const ShopDetails = () => {
                       <div className="flex items-center rounded-md border border-gray-3">
                         <button
                           aria-label="button for remove product"
-                          className="flex items-center justify-center w-12 h-12 ease-out duration-200 hover:text-blue"
+                          title="Decrease quantity"
+                          className="flex items-center justify-center w-12 h-12 ease-out duration-200 hover:text-saffron"
                           onClick={() =>
                             quantity > 1 && setQuantity(quantity - 1)
                           }
@@ -642,7 +615,8 @@ const ShopDetails = () => {
                         <button
                           onClick={() => setQuantity(quantity + 1)}
                           aria-label="button for add product"
-                          className="flex items-center justify-center w-12 h-12 ease-out duration-200 hover:text-blue"
+                          title="Increase quantity"
+                          className="flex items-center justify-center w-12 h-12 ease-out duration-200 hover:text-saffron"
                         >
                           <svg
                             className="fill-current"
@@ -666,14 +640,16 @@ const ShopDetails = () => {
 
                       <a
                         href="#"
-                        className="inline-flex font-medium text-white bg-blue py-3 px-7 rounded-md ease-out duration-200 hover:bg-blue-dark"
+                        className="inline-flex font-semibold text-white bg-maroon py-3 px-7 rounded-full ease-out duration-200 hover:bg-walnut"
                       >
                         Purchase Now
                       </a>
 
                       <a
                         href="#"
-                        className="flex items-center justify-center w-12 h-12 rounded-md border border-gray-3 ease-out duration-200 hover:text-white hover:bg-dark hover:border-transparent"
+                        aria-label="save to wishlist"
+                        title="Save to wishlist"
+                        className="flex items-center justify-center w-12 h-12 rounded-full border border-sandalwood ease-out duration-200 hover:text-white hover:bg-dark hover:border-transparent"
                       >
                         <svg
                           className="fill-current"
@@ -701,13 +677,13 @@ const ShopDetails = () => {
           <section className="overflow-hidden bg-gray-2 py-20">
             <div className="max-w-[1170px] w-full mx-auto px-4 sm:px-8 xl:px-0">
               {/* <!--== tab header start ==--> */}
-              <div className="flex flex-wrap items-center bg-white rounded-[10px] shadow-1 gap-5 xl:gap-12.5 py-4.5 px-4 sm:px-6">
+              <div className="flex flex-wrap items-center bg-white rounded-[28px] border border-sandalwood shadow-1 gap-5 xl:gap-12.5 py-4.5 px-4 sm:px-6">
                 {tabs.map((item, key) => (
                   <button
                     key={key}
                     onClick={() => setActiveTab(item.id)}
-                    className={`font-medium lg:text-lg ease-out duration-200 hover:text-blue relative before:h-0.5 before:bg-blue before:absolute before:left-0 before:bottom-0 before:ease-out before:duration-200 hover:before:w-full ${activeTab === item.id
-                      ? "text-blue before:w-full"
+                      className={`font-semibold lg:text-lg ease-out duration-200 hover:text-saffron relative before:h-0.5 before:bg-saffron before:absolute before:left-0 before:bottom-0 before:ease-out before:duration-200 hover:before:w-full ${activeTab === item.id
+                        ? "text-saffron before:w-full"
                       : "text-dark before:w-0"
                       }`}
                   >
@@ -1421,7 +1397,8 @@ const ShopDetails = () => {
 
                         <button
                           type="submit"
-                          className="inline-flex font-medium text-white bg-blue py-3 px-7 rounded-md ease-out duration-200 hover:bg-blue-dark"
+                          title="Submit review"
+                          className="inline-flex font-semibold text-white bg-maroon py-3 px-7 rounded-full ease-out duration-200 hover:bg-walnut"
                         >
                           Submit Reviews
                         </button>

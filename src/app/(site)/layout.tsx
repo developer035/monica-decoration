@@ -1,5 +1,6 @@
 "use client";
 import { useState, useEffect } from "react";
+import { Cormorant_Garamond, Manrope } from "next/font/google";
 import "../css/euclid-circular-a-font.css";
 import "../css/style.css";
 import Header from "../../components/Header";
@@ -16,6 +17,18 @@ import PreviewSliderModal from "@/components/Common/PreviewSlider";
 import ScrollToTop from "@/components/Common/ScrollToTop";
 import PreLoader from "@/components/Common/PreLoader";
 
+const displayFont = Cormorant_Garamond({
+  subsets: ["latin"],
+  variable: "--font-display",
+  weight: ["400", "500", "600", "700"],
+});
+
+const bodyFont = Manrope({
+  subsets: ["latin"],
+  variable: "--font-body",
+  weight: ["400", "500", "600", "700", "800"],
+});
+
 export default function RootLayout({
   children,
 }: {
@@ -28,8 +41,12 @@ export default function RootLayout({
   }, []);
 
   return (
-    <html lang="en" suppressHydrationWarning={true}>
-      <body>
+    <html
+      lang="en"
+      suppressHydrationWarning={true}
+      className={`${displayFont.variable} ${bodyFont.variable}`}
+    >
+      <body className="bg-cream text-dark antialiased selection:bg-saffron selection:text-white">
         {loading ? (
           <PreLoader />
         ) : (

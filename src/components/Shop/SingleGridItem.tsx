@@ -41,11 +41,11 @@ const SingleGridItem = ({ item }: { item: Product }) => {
   };
 
   return (
-    <div className="group">
-      <div className="relative overflow-hidden flex items-center justify-center rounded-lg bg-white shadow-1 min-h-[270px] mb-4">
+    <div className="group rounded-[30px] border border-sandalwood bg-white p-4 shadow-1 transition duration-300 hover:-translate-y-1 hover:shadow-3">
+      <div className="relative mb-4 flex min-h-[270px] items-center justify-center overflow-hidden rounded-[24px] bg-[radial-gradient(circle_at_top,_rgba(201,154,67,0.12),_rgba(255,250,245,1)_55%)]">
         <Image src={item.imgs.previews[0]} alt="" width={250} height={250} />
 
-        <div className="absolute left-0 bottom-0 translate-y-full w-full flex items-center justify-center gap-2.5 pb-5 ease-linear duration-200 group-hover:translate-y-0">
+        <div className="absolute inset-x-0 bottom-0 translate-y-full flex items-center justify-center gap-2.5 pb-5 transition duration-300 group-hover:translate-y-0">
           <button
             onClick={() => {
               openModal();
@@ -53,7 +53,7 @@ const SingleGridItem = ({ item }: { item: Product }) => {
             }}
             id="newOne"
             aria-label="button for quick view"
-            className="flex items-center justify-center w-9 h-9 rounded-[5px] shadow-1 ease-out duration-200 text-dark bg-white hover:text-blue"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-sandalwood bg-white text-dark shadow-1 transition hover:border-saffron hover:text-saffron"
           >
             <svg
               className="fill-current"
@@ -80,7 +80,7 @@ const SingleGridItem = ({ item }: { item: Product }) => {
 
           <button
             onClick={() => handleAddToCart()}
-            className="inline-flex font-medium text-custom-sm py-[7px] px-5 rounded-[5px] bg-blue text-white ease-out duration-200 hover:bg-blue-dark"
+            className="inline-flex rounded-full bg-saffron px-5 py-[7px] text-sm font-semibold text-white transition hover:bg-terracotta"
           >
             Add to cart
           </button>
@@ -89,7 +89,7 @@ const SingleGridItem = ({ item }: { item: Product }) => {
             onClick={() => handleItemToWishList()}
             aria-label="button for favorite select"
             id="favOne"
-            className="flex items-center justify-center w-9 h-9 rounded-[5px] shadow-1 ease-out duration-200 text-dark bg-white hover:text-blue"
+            className="flex h-10 w-10 items-center justify-center rounded-full border border-sandalwood bg-white text-dark shadow-1 transition hover:border-saffron hover:text-saffron"
           >
             <svg
               className="fill-current"
@@ -110,7 +110,7 @@ const SingleGridItem = ({ item }: { item: Product }) => {
         </div>
       </div>
 
-      <div className="flex items-center gap-2.5 mb-2">
+      <div className="mb-2 flex items-center gap-2.5">
         <div className="flex items-center gap-1">
           <Image
             src="/images/icons/icon-star.svg"
@@ -147,13 +147,13 @@ const SingleGridItem = ({ item }: { item: Product }) => {
         <p className="text-custom-sm">({item.reviews})</p>
       </div>
 
-      <h3 className="font-medium text-dark ease-out duration-200 hover:text-blue mb-1.5">
+      <h3 className="mb-1.5 font-semibold text-dark transition hover:text-saffron">
         <Link href="/shop-details"> {item.title} </Link>
       </h3>
 
-      <span className="flex items-center gap-2 font-medium text-lg">
-        <span className="text-dark">${item.discountedPrice}</span>
-        <span className="text-dark-4 line-through">${item.price}</span>
+      <span className="flex items-center gap-2 font-semibold text-lg">
+        <span className="text-dark">₹{item.discountedPrice}</span>
+        <span className="text-dark-4 line-through">₹{item.price}</span>
       </span>
     </div>
   );
